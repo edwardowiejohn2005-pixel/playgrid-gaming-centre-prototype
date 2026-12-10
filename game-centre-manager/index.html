@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>PLAYGRID — Gaming Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">P</span><span>PLAY<span class="brand-accent">GRID</span><small>GAMING CENTRE</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-item" data-page="stations"><span>▣</span> Stations</button>
+        <button class="nav-item" data-page="sessions"><span>◷</span> Sessions</button>
+        <button class="nav-item" data-page="payments"><span>₦</span> Payments</button>
+      </nav>
+      <div class="side-label side-label-lower">MANAGEMENT</div>
+      <nav>
+        <button class="nav-item" data-page="reports"><span>▤</span> Reports</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">✦</div><b>Need a hand?</b><p>Configure your stations and session rules.</p><button id="helpBtn">View setup guide ↗</button></div>
+        <div class="user-row"><div class="avatar">AD</div><div><b>Administrator</b><small>Centre manager</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn">☰</button>
+        <div><div class="eyebrow">THURSDAY, DECEMBER 3, 2026</div><h1 id="pageTitle">Overview</h1></div>
+        <div class="top-actions"><span class="system-status"><i></i> Local demo mode</span><button class="icon-btn" title="Notifications">♧</button><div class="avatar">AD</div></div>
+      </header>
+
+      <section class="page active-page" id="overview">
+        <div class="welcome-row"><div><h2>Good afternoon, Admin <span>✦</span></h2><p>Here’s what’s happening at your gaming centre today.</p></div><button class="primary-btn" id="quickStart">＋ Start a session</button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>ACTIVE SESSIONS</span><span class="stat-icon purple">◷</span></div><strong id="activeCount">0</strong><small><i class="green-text">Live</i> across your stations</small></article>
+          <article class="stat-card"><div class="stat-top"><span>AVAILABLE STATIONS</span><span class="stat-icon green">▣</span></div><strong id="availableCount">4</strong><small>Ready for customers</small></article>
+          <article class="stat-card"><div class="stat-top"><span>REVENUE TODAY</span><span class="stat-icon blue">₦</span></div><strong id="revenue">₦0</strong><small>Recorded demo payments</small></article>
+          <article class="stat-card"><div class="stat-top"><span>TIME SOLD TODAY</span><span class="stat-icon orange">⌁</span></div><strong id="timeSold">0h 00m</strong><small>Total session time sold</small></article>
+        </div>
+        <div class="section-heading"><div><h3>Gaming stations</h3><p>Monitor availability and active play time.</p></div><button class="text-btn" data-goto="stations">View all stations ↗</button></div>
+        <div class="station-grid" id="overviewStations"></div>
+        <div class="bottom-grid">
+          <section class="panel"><div class="panel-heading"><div><h3>Recent activity</h3><p>Latest session and payment events</p></div><button class="text-btn" data-goto="sessions">View all</button></div><div id="activityList" class="activity-list"></div></section>
+          <section class="panel integration-panel"><div class="panel-heading"><div><h3>Console connection</h3><p>Hardware integration status</p></div><span class="pill warning">Not connected</span></div><div class="integration-body"><div class="console-symbol">⌘</div><div><b>Local console controller</b><p>Connect a compatible management controller to enable verified PS4/PS5 power commands.</p></div></div><button class="secondary-btn" data-goto="settings">Configure integration</button><small class="note">Demo timers do not send commands to physical consoles.</small></section>
+        </div>
+      </section>
+
+      <section class="page" id="stations">
+        <div class="welcome-row"><div><h2>Station management</h2><p>Four stations configured for PS4 and PS5.</p></div><button class="primary-btn" id="stationStart">＋ Start a session</button></div>
+        <div class="filter-row"><span class="filter-chip selected">All stations <b>4</b></span><span class="filter-chip">Available</span><span class="filter-chip">In use</span></div>
+        <div class="station-grid station-grid-large" id="allStations"></div>
+      </section>
+
+      <section class="page" id="sessions">
+        <div class="welcome-row"><div><h2>Gaming sessions</h2><p>Track running sessions, remaining time and extensions.</p></div><button class="primary-btn" id="sessionStart">＋ New session</button></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>SESSION</th><th>STATION</th><th>CUSTOMER</th><th>STARTED</th><th>TIME LEFT</th><th>STATUS</th><th></th></tr></thead><tbody id="sessionTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="payments">
+        <div class="welcome-row"><div><h2>Payments</h2><p>Demo transaction ledger. Live gateway connection is not enabled.</p></div><span class="pill warning">Test data only</span></div>
+        <div class="stat-grid two-stats"><article class="stat-card"><div class="stat-top"><span>RECORDED REVENUE</span><span class="stat-icon blue">₦</span></div><strong id="paymentRevenue">₦0</strong><small>Demo transactions</small></article><article class="stat-card"><div class="stat-top"><span>TRANSACTIONS</span><span class="stat-icon purple">↗</span></div><strong id="paymentCount">0</strong><small>Successful demo payments</small></article></div>
+        <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>REFERENCE</th><th>DATE</th><th>STATION</th><th>DESCRIPTION</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody id="paymentTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="reports">
+        <div class="welcome-row"><div><h2>Reports</h2><p>A quick view of your demo centre performance.</p></div><button class="secondary-btn" id="exportBtn">↓ Export activity CSV</button></div>
+        <div class="stat-grid"><article class="stat-card"><div class="stat-top"><span>SESSIONS STARTED</span><span class="stat-icon purple">◷</span></div><strong id="reportSessions">0</strong><small>Since this demo began</small></article><article class="stat-card"><div class="stat-top"><span>PAYMENTS RECORDED</span><span class="stat-icon green">₦</span></div><strong id="reportPayments">0</strong><small>Demo only</small></article><article class="stat-card"><div class="stat-top"><span>STATION COUNT</span><span class="stat-icon blue">▣</span></div><strong>4</strong><small>Configured stations</small></article><article class="stat-card"><div class="stat-top"><span>CONSOLE TYPES</span><span class="stat-icon orange">⌁</span></div><strong>2</strong><small>PS4 and PS5</small></article></div>
+        <div class="panel report-note"><h3>Before going live</h3><p>Connect a backend database, configure Paystack with server-side payment verification, and test the console power-management integration on the actual PS4 and PS5 hardware.</p></div>
+      </section>
+
+      <section class="page" id="settings">
+        <div class="welcome-row"><div><h2>Settings & integrations</h2><p>Configure the centre before accepting real customers.</p></div><span class="pill warning">Setup required</span></div>
+        <div class="settings-grid">
+          <div class="panel setting-card"><div class="setting-icon">🎮</div><h3>Gaming stations</h3><p>Manage station names, console types and availability.</p><label>Centre name<input id="centreName" value="PLAYGRID Gaming Centre"></label><button class="secondary-btn" id="saveCentre">Save centre name</button></div>
+          <div class="panel setting-card"><div class="setting-icon">₦</div><h3>Pricing packages</h3><p>Demo prices can be changed before launch.</p><label>30 minutes (₦)<input id="price30" type="number" min="0" value="500"></label><label>1 hour (₦)<input id="price60" type="number" min="0" value="1000"></label><label>2 hours (₦)<input id="price120" type="number" min="0" value="1800"></label><button class="secondary-btn" id="savePrices">Save prices</button></div>
+          <div class="panel setting-card"><div class="setting-icon">⌁</div><h3>PlayStation power control</h3><p>Power commands must be handled by a compatible local controller or vendor integration. The website alone cannot place a console into Rest Mode.</p><div class="integration-line"><span>PS4 support</span><span class="pill warning">Not paired</span></div><div class="integration-line"><span>PS5 support</span><span class="pill warning">Not paired</span></div><button class="secondary-btn" id="integrationInfo">View integration checklist</button></div>
+          <div class="panel setting-card"><div class="setting-icon">▣</div><h3>Payments</h3><p>Paystack is the proposed Nigerian payment gateway.</p><div class="integration-line"><span>Gateway</span><b>Paystack</b></div><div class="integration-line"><span>Live verification</span><span class="pill warning">Not configured</span></div><small class="note">Never put secret API keys in frontend code.</small></div>
+        </div>
+      </section>
+      <footer>PLAYGRID MANAGEMENT <span>•</span> Prototype v0.1 <span>•</span> Demo data is stored in this browser</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="sessionModal">
+    <div class="modal">
+      <div class="modal-head"><div><span class="eyebrow">NEW GAMING SESSION</span><h2>Start a session</h2></div><button class="close-btn" data-close>×</button></div>
+      <form id="sessionForm">
+        <label>Gaming station<select id="stationSelect" required></select></label>
+        <label>Customer name (optional)<input id="customerName" placeholder="Walk-in customer"></label>
+        <label>Playing time<select id="durationSelect"><option value="30">30 minutes — ₦500</option><option value="60" selected>1 hour — ₦1,000</option><option value="120">2 hours — ₦1,800</option></select></label>
+        <div class="price-preview"><span>Amount due</span><strong id="pricePreview">₦1,000</strong></div>
+        <div class="demo-alert">Demo checkout: selecting “Confirm payment” records a simulated payment. No money is collected.</div>
+        <button class="primary-btn full-btn" type="submit">Confirm demo payment & start</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="extendModal">
+    <div class="modal small-modal"><div class="modal-head"><div><span class="eyebrow">SESSION MANAGEMENT</span><h2>Extend session</h2></div><button class="close-btn" data-close>×</button></div><form id="extendForm"><input type="hidden" id="extendSessionId"><label>Add playing time<select id="extendDuration"><option value="30">30 minutes — ₦500</option><option value="60">1 hour — ₦1,000</option><option value="120">2 hours — ₦1,800</option></select></label><div class="demo-alert">This is a simulated extension. Live payment verification is not connected.</div><button class="primary-btn full-btn" type="submit">Record payment & extend</button></form></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
